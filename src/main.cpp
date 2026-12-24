@@ -30,7 +30,7 @@ static void seek(unsigned tick) {
         [](Input const& i, unsigned t) { return i.tick < t; }) - g_inputs.begin();
 }
 
-static std::filesystem::path pathFor(std::string const& name) {
+static asp::fs::Path pathFor(std::string const& name) {
     return Mod::get()->getSaveDir() / (name + ".rlab");
 }
 
@@ -57,8 +57,8 @@ static std::string nextSavedName() {
     std::vector<std::string> names;
     auto res = utils::file::readDirectory(Mod::get()->getSaveDir());
     if (res) {
-        for (auto const& p : res.unwrap())
-            if (p.extension() == ".rlab") names.push_back(p.stem().string());
+                for (auto const& p : res.unwrap())
+            if (p.extension() == "rlab") names.emplace_back(*p.stem());
     }
     if (names.empty()) return g_name;
     std::sort(names.begin(), names.end());
