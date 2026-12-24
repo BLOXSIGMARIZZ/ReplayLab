@@ -1,0 +1,9 @@
+{
+  "geode": "6.1.0",
+  "gd": { "win": "2.2091", "android": "2.2091", "mac": "2.2091" },
+  "version": "v1.0.0",
+  "id": "me.replaylab",
+  "name": "ReplayLab",
+  "developer": "me",
+  "description": "Record and replay your inputs. Practice mode support, saved macros and speed control."
+}
