@@ -57,7 +57,7 @@ static std::string nextSavedName() {
     std::vector<std::string> names;
     auto res = utils::file::readDirectory(Mod::get()->getSaveDir());
     if (res) {
-                for (auto const& p : res.unwrap())
+        for (auto const& p : res.unwrap())
             if (p.extension() == "rlab") names.emplace_back(*p.stem());
     }
     if (names.empty()) return g_name;
@@ -218,15 +218,15 @@ public:
 class $modify(BotPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
-        auto menu = this->getChildByID("right-button-menu");
-        if (!menu) return;
+        auto win = CCDirector::get()->getWinSize();
+        auto menu = CCMenu::create();
+        menu->setPosition({ win.width - 45.f, 45.f });
         auto spr = ButtonSprite::create("Bot");
-        spr->setScale(.6f);
+        spr->setScale(.7f);
         auto btn = CCMenuItemExt::createSpriteExtra(spr, [](CCMenuItemSpriteExtra*) {
             BotPopup::create()->show();
         });
-        btn->setID("replaylab-button"_spr);
         menu->addChild(btn);
-        menu->updateLayout();
+        this->addChild(menu, 20);
     }
 };
